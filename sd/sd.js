@@ -323,6 +323,16 @@ function applyTamilVerseStyles() {
 
 // populate navbar on menu page only
 if (document.getElementById("my-navbar") && document.getElementById("my-iframe")) {
+	var sidebarToggle = document.getElementById("sidebar-toggle");
+	if (sidebarToggle) {
+		sidebarToggle.addEventListener("click", function () {
+			var collapsed = document.body.classList.toggle("sidebar-collapsed");
+			sidebarToggle.textContent = collapsed ? "›" : "‹";
+			sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+			sidebarToggle.setAttribute("aria-label", collapsed ? "Expand navigation pane" : "Collapse navigation pane");
+			sidebarToggle.title = collapsed ? "Expand navigation pane" : "Collapse navigation pane";
+		});
+	}
 	populateNavbar();
 	var defaultItem = journalDetails.find(function (item) { return item[0] === "ShuklamBaradaram"; }) ||
 		journalDetails.find(function (item) { return !item[0].startsWith("sep"); });
